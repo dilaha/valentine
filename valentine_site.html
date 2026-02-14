@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Will You Be My Valentine?</title>
+<style>
+:root{
+  --pink:#ff4d88;
+  --soft:#ffe6ef;
+  --deep:#ff1f6b;
+}
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+  margin:0;
+  background:linear-gradient(135deg,#ffd6e8,#fff0f6);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.card{
+  background:white;
+  width:min(92vw,420px);
+  padding:30px 24px 40px;
+  border-radius:28px;
+  text-align:center;
+  box-shadow:0 10px 40px rgba(255,0,120,.2);
+  position:relative;
+}
+
+h1{color:var(--deep);margin-top:0;font-size:1.8rem}
+
+.hearts{
+  font-size:28px;
+  animation:float 2s ease-in-out infinite alternate;
+}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+
+.buttons{margin-top:25px;display:flex;gap:18px;justify-content:center}
+
+button{
+  border:none;
+  padding:14px 26px;
+  border-radius:999px;
+  font-size:18px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+yes{
+  background:var(--pink);
+}
+
+#yesBtn{
+  background:var(--pink);
+  color:white;
+  box-shadow:0 6px 18px rgba(255,0,120,.35);
+}
+#yesBtn:active{transform:scale(.95)}
+
+#noBtn{
+  background:#eee;
+  color:#555;
+  position:relative;
+}
+
+.message{
+  display:none;
+  margin-top:20px;
+  font-size:18px;
+  line-height:1.5;
+  color:#444;
+}
+
+.big{font-size:26px;color:var(--deep);font-weight:700}
+
+@media(max-width:380px){h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hearts">💖 💕 💖</div>
+  <h1>Will you be my Valentine?</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+
+  <div class="message" id="msg">
+    <div class="big">het sossejas hadamud sudu</div>
+  </div>
+    Get ready beautiful ❤️<br/><br/>
+    We're going out for dinner on <b>February 14th</b> 🍽️✨<br/>
+    Dress cute… I already planned everything 😉
+  </div>
+</div>
+
+<script>
+const noBtn=document.getElementById('noBtn');
+const yesBtn=document.getElementById('yesBtn');
+const msg=document.getElementById('msg');
+const card=document.querySelector('.card');
+
+function moveButton(){
+  const rect=card.getBoundingClientRect();
+  const btnRect=noBtn.getBoundingClientRect();
+
+  const maxX=rect.width-btnRect.width-20;
+  const maxY=rect.height-btnRect.height-20;
+
+  const x=Math.random()*maxX;
+  const y=Math.random()*maxY;
+
+  noBtn.style.position='absolute';
+  noBtn.style.left=x+'px';
+  noBtn.style.top=y+'px';
+}
+
+noBtn.addEventListener('mouseenter',moveButton);
+noBtn.addEventListener('touchstart',moveButton);
+noBtn.addEventListener('click',moveButton);
+
+yesBtn.onclick=()=>{
+  msg.style.display='block';
+  yesBtn.style.display='none';
+  noBtn.style.display='none';
+  document.querySelector('h1').innerText='She said YES! 🥹❤️';
+}
+</script>
+</body>
+</html>
